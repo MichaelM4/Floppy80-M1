@@ -358,11 +358,11 @@ void UpdateCounters(void)
 	if (g_dwLedCount > 0)
 	{
 		g_dwLedCount = CountDown(g_dwLedCount, nDiff);
-	 	gpio_put(LED_PIN, 0);
+	 	// gpio_put(LED_PIN, 0);
 	}
 	else
 	{
-	 	gpio_put(LED_PIN, 1);
+	 	// gpio_put(LED_PIN, 1);
 	}
 }
 

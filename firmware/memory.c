@@ -16,6 +16,7 @@ extern BufferType g_bFdcResponse;
 
 static byte by_low_memory[0x4000];
 static byte by_high_memory[0x8000];
+static byte by_video_memory[0x0400];
 
 volatile byte g_byFdcIntrActive;
 volatile byte g_byRtcIntrActive;
@@ -116,8 +117,16 @@ void __not_in_flash_func(ServiceFdcRequestOperation)(word addr)
 //-----------------------------------------------------------------------------
 void __not_in_flash_func(ServiceHighMemoryOperation)(word addr)
 {
-    byte data;
-    byte* pby = &by_high_memory[addr-0x8000];
+    byte  data;
+    byte* pby;
+    int   index = addr - 0x8000;
+    
+    if ((index < 0) || (index > sizeof(by_high_memory)))
+    {
+        return;
+    }
+
+    pby = by_high_memory + index;
     
     if (!get_gpio(RD_PIN))
     {
@@ -142,12 +151,54 @@ void __not_in_flash_func(ServiceHighMemoryOperation)(word addr)
 //-----------------------------------------------------------------------------
 void __not_in_flash_func(ServiceLowMemoryOperation)(word addr)
 {
-    byte data;
-    byte* pby = &by_low_memory[addr-0x4000];
+    byte  data;
+    byte* pby;
+    int   index = addr - 0x4000;
     
+    if ((index < 0) || (index > sizeof(by_low_memory)))
+    {
+        return;
+    }
+
+    pby = by_low_memory + index;
+
     if (!get_gpio(RD_PIN))
     {
         FinishReadOperation(*pby);
+        return;
+    }
+
+    clr_gpio(DATAB_OE_PIN);
+    NopDelay();
+    data = get_gpio_data_byte();
+    set_gpio(DATAB_OE_PIN);
+
+    // wait for RD or WR to go active or MREQ to go inactive
+    while (get_gpio(WR_PIN) && !get_gpio(MREQ_PIN));
+
+    if (!get_gpio(WR_PIN))
+    {
+        *pby = data;
+    }
+}
+
+//-----------------------------------------------------------------------------
+void __not_in_flash_func(ServiceVideoMemoryOperation)(word addr)
+{
+    byte data;
+    byte* pby;
+    int   index = addr - 0x3C00;
+    
+    if ((index < 0) || (index > sizeof(by_video_memory)))
+    {
+        return;
+    }
+
+    pby = by_video_memory + index;
+
+    if (!get_gpio(RD_PIN))
+    {
+//        FinishReadOperation(*pby);
         return;
     }
 
@@ -434,18 +485,25 @@ void __not_in_flash_func(service_memory)(void)
         {
             ServicePortOut(addr);
         }
-        else if (addr >= 0x8000)
+        else if (addr >= 0x3C00)
         {
-            if (g_byEnableUpperMem)
+            if (addr >= 0x8000)
             {
-                ServiceHighMemoryOperation(addr);
+                if (g_byEnableUpperMem)
+                {
+                    ServiceHighMemoryOperation(addr);
+                }
             }
-        }
-        else if (addr >= 0x4000)
-        {
-            if (g_byEnableLowMem)
+            else if (addr >= 0x4000)
             {
-                ServiceLowMemoryOperation(addr);
+                if (g_byEnableLowMem)
+                {
+                    ServiceLowMemoryOperation(addr);
+                }
+            }
+            else if (addr >= 0x3C00)
+            {
+                ServiceVideoMemoryOperation(addr);
             }
         }
         else
@@ -493,4 +551,9 @@ void __not_in_flash_func(service_memory)(void)
         // end = systick_hw->cvr;
         // duration = (start & 0x00FFFFFF) - (end & 0x00FFFFFF);
     }
+}
+
+uint8_t* GetVideoMemoryPtr(void)
+{
+    return by_video_memory;
 }

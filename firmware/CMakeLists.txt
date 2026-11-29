@@ -34,6 +34,10 @@ project(Floppy80 C CXX ASM)
 pico_sdk_init()
 add_subdirectory(lib/no-OS-FatFS-SD-SPI-RPi-Pico-master/FatFs_SPI build)
 
+# Force -O0 (no optimization) and -g (debug symbols) for all build types
+# set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O0 -g")
+# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O0 -g")
+
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(Floppy80
@@ -48,6 +52,7 @@ add_executable(Floppy80
     memory.c
     logging.c
     hdc.c
+    video.c
 )
 
 # pull in common dependencies

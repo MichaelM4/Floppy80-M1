@@ -9,6 +9,7 @@
 #include "hardware/regs/intctrl.h"
 #include "hardware/clocks.h"
 #include "hardware/structs/systick.h"
+#include "hardware/spi.h"
 
 #include "defines.h"
 #include "sd_core.h"
@@ -17,6 +18,7 @@
 #include "system.h"
 #include "cli.h"
 #include "memory.h"
+#include "video.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 // API documentions is located at
@@ -26,7 +28,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 // to get memory usage of the compilied program enter
 //
-//   size build/Floppy80.elf
+//   d:/sys/size build/Floppy80.elf
 //
 // in a bash terminal window
 //
@@ -205,5 +207,6 @@ int main()
         FdcServiceStateMachine();
         HdcServiceStateMachine();
         ServiceCli();
+        ServiceVideoOutput();
     }
 }
