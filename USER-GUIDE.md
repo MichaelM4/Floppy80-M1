@@ -18,7 +18,7 @@ optional, and all have meaningful defaults The settings are:
 * VHD  - Used to enable / disable Hard Disk; 1 = enabled (default); 0 = disabled
 * WAIT - Used to enable / disable wait states 1 = enabled; 0 = disabled (default)
 * VID  - Used to enable / disable the video data stream to an attached pico video board.
-          1 = enabled; 0 = disabled (default)
+         1 = enabled; 0 = disabled (default)
 
 e.g.
 ```
