@@ -207,6 +207,10 @@ int main()
         FdcServiceStateMachine();
         HdcServiceStateMachine();
         ServiceCli();
-        ServiceVideoOutput();
+
+        if (g_byEnableVid)
+        {
+            ServiceVideoOutput();
+        }
     }
 }

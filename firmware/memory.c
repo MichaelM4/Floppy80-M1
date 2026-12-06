@@ -26,6 +26,7 @@ volatile byte g_byEnableLowMem;
 volatile byte g_byEnableUpperMem;
 volatile byte g_byEnableWaitStates;
 volatile byte g_byEnableVhd = true;
+volatile byte g_byEnableVid = false;
 
 //-----------------------------------------------------------------------------
 void __not_in_flash_func(FinishReadOperation)(byte data)

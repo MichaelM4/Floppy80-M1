@@ -385,6 +385,10 @@ void SysProcessConfigEntry(char szLabel[], char* psz)
 	{
 		g_byEnableVhd = atoi(psz);
 	}
+	else if (strcmp(szLabel, "VID") == 0)
+	{
+		g_byEnableVid = atoi(psz);
+	}
 }
 
 ///////////////////////////////////////////////////////////////////////////////
