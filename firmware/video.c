@@ -96,8 +96,7 @@ uint16_t BuildDisplayTextRequest(uint16_t x, uint16_t y, uint8_t* src, uint8_t l
         ++src;
     }
 
-    cs = ~cs;
-    cs = cs + 1;
+    cs = ~cs + 1;
 
     pby = EncodeByte(pby, cs);
     *pby = '\r';
@@ -107,21 +106,95 @@ uint16_t BuildDisplayTextRequest(uint16_t x, uint16_t y, uint8_t* src, uint8_t l
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-void ServiceVideoOutput(void)
+uint16_t BuildStatusRequest(void)
+{
+    uint8_t* pby = by_transfer_buffer;
+    uint8_t  cs;
+    uint8_t  status = 0;
+
+    // verify buffer is large enough
+    if (sizeof(by_transfer_buffer) < 8) // 8 for :02sscs\r
+    {
+        return 0;
+    }
+
+    *pby = ':';
+    ++pby;
+
+	if (g_dwLedCount > 0)
+	{
+        status = 0x01;
+	}
+    else
+	{
+        status = 0x00;
+	}
+    
+    pby = EncodeByte(pby, 0x02);
+    pby = EncodeByte(pby, status);
+
+    cs  = 0x02;
+    cs += status;
+
+    cs = ~cs + 1;
+
+    pby = EncodeByte(pby, cs);
+    *pby = '\r';
+    ++pby;
+
+    return (pby - by_transfer_buffer);
+}
+
+///////////////////////////////////////////////////////////////////////////////
+int BuildNextVidRequest(void)
 {
     static int state = 0;
     static int x = 0;
     static int y = 0;
-    static int len = 0;
-    static int tx_index = 0;
-    static int last_tx = 0;
     uint8_t*   pby;
+    int        len = 0;
 
     switch (state)
     {
         case 0:
             pby = GetVideoMemoryPtr() + y * VID_CHAR_PER_LINE;
             len = BuildDisplayTextRequest(x, y, pby, VID_CHAR_PER_LINE);
+
+            ++y;
+
+            if (y >= VID_NUM_LINES)
+            {
+                y = 0;
+                ++state;
+            }
+
+            break;
+
+        case 1:
+            len = BuildStatusRequest();
+            ++state;
+            break;
+
+        default:
+            state = 0;
+            break;
+    }
+
+    return len;
+}
+
+///////////////////////////////////////////////////////////////////////////////
+void ServiceVideoOutput(void)
+{
+    static int state = 0;
+    static int len = 0;
+    static int tx_index = 0;
+    static int last_tx = 0;
+
+    switch (state)
+    {
+        case 0:
+            len      = BuildNextVidRequest();
             tx_index = 0;
             last_tx  = time_us_64();
             ++state;
@@ -154,11 +227,10 @@ void ServiceVideoOutput(void)
             break;
 
         case 2:
-            ++y;
-
-            if (y >= VID_NUM_LINES)
+            // give video module time to process previous request
+            if ((time_us_64() - last_tx) < 1000)
             {
-                y = 0;
+                break;
             }
 
             ++state;
