@@ -231,7 +231,7 @@ void HdcDumpDisk(int nDrive)
 		{
 			for (sec = 0; sec < Vhd[nDrive].nSectors; ++sec)
 			{
-				FileRead(Vhd[Hdc.byDriveSel].f, byBuf, sizeof(byBuf));
+				FileRead(Vhd[nDrive].f, byBuf, sizeof(byBuf));
 			
                 printf("HEAD: %02X CYL: %02X SEC: %02X\r\n", head, cyl, sec);
     	        while (tud_cdc_write_available() < 56);
