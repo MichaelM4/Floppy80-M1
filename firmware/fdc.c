@@ -3100,7 +3100,7 @@ void FdcSaveBootCfg(char* pszIniFile)
 
 	if (strstr(szNewIniFile, ".INI") == NULL)
 	{
-		strncat(szNewIniFile, ".INI", sizeof(szNewIniFile)-1);
+		strncat(szNewIniFile, ".INI", sizeof(szNewIniFile)-strlen(szNewIniFile)-1);
 	}
 
 	if (!FileExists(szNewIniFile))
