@@ -616,8 +616,8 @@ void ServicePortOutLog(void)
 		case 0xC1: // Hard disk controller board control register (Read/Write).
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X ", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -656,8 +656,8 @@ void ServicePortOutLog(void)
 		case 0xC9: // Hard Disk Write Pre-Comp Cyl.
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X (Write Pre-Comp)", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -666,8 +666,8 @@ void ServicePortOutLog(void)
 		case 0xCA: // Hard Disk Sector Count (Read/Write).
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X (Sector Count)", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -676,8 +676,8 @@ void ServicePortOutLog(void)
 		case 0xCB: // Hard Disk Sector Number (Read/Write).
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X (Sector Number)", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -686,8 +686,8 @@ void ServicePortOutLog(void)
 		case 0xCC: // Hard Disk Cylinder LSB (Read/Write).
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X (Cylinder LSB)", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -696,8 +696,8 @@ void ServicePortOutLog(void)
 		case 0xCD: // Hard Disk Cylinder MSB (Read/Write).
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X (Cylinder MSB)", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -711,8 +711,8 @@ void ServicePortOutLog(void)
 					  fdc_log[log_tail].val & 0x07);
 
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -722,8 +722,8 @@ void ServicePortOutLog(void)
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X CMD: ", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			AppendHdcCommandString(buf, sizeof(buf)-1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
@@ -732,8 +732,8 @@ void ServicePortOutLog(void)
 		default:
 			sprintf_s(buf, sizeof(buf)-1, "OUT %02X %02X ", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
