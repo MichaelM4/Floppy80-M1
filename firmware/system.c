@@ -174,6 +174,8 @@ void CopyString(char* pszSrc, char* pszDst, int nMaxLen)
 {
 	int i;
 	
+	--nMaxLen; // make room for string terminator
+
 	for (i = 0; i < nMaxLen; ++i)
 	{
 		if (*pszSrc != 0)
@@ -188,6 +190,8 @@ void CopyString(char* pszSrc, char* pszDst, int nMaxLen)
 
 		++pszDst;
   	}
+
+	*pszDst = 0;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
