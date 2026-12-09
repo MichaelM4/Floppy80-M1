@@ -1099,7 +1099,7 @@ void FdcReadDmkSector1791(int nDriveSel, int nSide, int nTrack, int nSector)
 	if (*(pby+4) > 3)
 	{
 		FdcSetFlag(eNotFound);
-		return FDC_SECTOR_NOT_FOUND;
+		return;
 	}
 
 	g_stSector.nSectorSize = 128 << *(pby+4);
@@ -1195,7 +1195,7 @@ void FdcReadHfeSector(int nDriveSel, int nSide, int nTrack, int nSector)
 		if (g_tdTrack.byTrackData[nOffset] > 3)
 		{
 			FdcSetFlag(eNotFound);
-			return FDC_SECTOR_NOT_FOUND;
+			return;
 		}
 
 		g_stSector.nSectorSize = 128 << g_tdTrack.byTrackData[nOffset];
