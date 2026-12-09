@@ -97,13 +97,20 @@ void ListFiles(char* pszFilter)
 
 void ProcessDisksRequest(void)
 {
-    int i;
-    char* pszDensity[] = {"SD", "DD"};
+    int i, j;
+    char* pszDensity[] = {"SD", "DD", "Undefined"};
 
     for (i = 0; i < MAX_DRIVES; ++i)
     {
+        j = g_dtDives[i].dmk.byDensity;
+
+        if (j > 2)
+        {
+            j = 2;
+        }
+
         printf("File name  : %s\r\n", g_dtDives[i].szFileName);
-        printf("Density    : %s\r\n", pszDensity[g_dtDives[i].dmk.byDensity]);
+        printf("Density    : %s\r\n", pszDensity[j]);
         printf("Num sides  : %d\r\n", g_dtDives[i].dmk.byNumSides);
         printf("Track size : %d\r\n", g_dtDives[i].dmk.wTrackLength);
         printf("Sector size: %d\r\n", g_dtDives[i].dmk.nSectorSize);
@@ -145,7 +152,12 @@ void DumpSector(int nDrive, int nTrack, int nSector)
                            *(pby+4*nDataSize), *(pby+5*nDataSize), *(pby+6*nDataSize),
                            nDrive, *(pby+1*nDataSize), *(pby+2*nDataSize), *(pby+3*nDataSize),
                            *(pby+4*nDataSize), *(pby+5*nDataSize), *(pby+6*nDataSize));
-                    size = 128 << *(pby+4*nDataSize);
+                    
+                    if (*(pby+4*nDataSize) <= 3)
+                    {
+                        size = 128 << *(pby+4*nDataSize);
+                    }
+
                     i = 0;
                     pby += 7*nDataSize;
                     ++state;

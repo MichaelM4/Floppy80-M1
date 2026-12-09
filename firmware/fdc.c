@@ -1970,7 +1970,7 @@ void FdcProcessWriteSectorCommand(void)
 	// read specified sector so that it can be modified
 	FdcReadSector(g_FDC.byDriveSel, nSide, g_FDC.byTrack, g_FDC.bySector);
 
-	if (g_FDC.status.byNotFound || g_FDC.status.byCrcError)
+	if (g_FDC.status.byNotFound || g_FDC.status.byCrcError || (g_tdTrack.nSectorDataMarkOffset[g_FDC.bySector] <= 0))
 	{
 		return;
 	}
@@ -2670,7 +2670,7 @@ void FdcBuildIdamTable1791(TrackType* ptdTrack)
 			}
 		}
 
-		if (byFound)
+		if (byFound && (nIDAM < (sizeof(ptdTrack->nSectorIndexMarkOffset) / sizeof(ptdTrack->nSectorIndexMarkOffset[0]))))
 		{
 			// at this point nIndex contains the location of the first 0xA1 byte for DD; or at 0xFE for SD;
 
@@ -2684,7 +2684,7 @@ void FdcBuildIdamTable1791(TrackType* ptdTrack)
 
 			*(pbyTrackData + nIDAM * 2)     = nIndex & 0xFF;
 			*(pbyTrackData + nIDAM * 2 + 1) = nIndex >> 8;
-
+	
 			++nIDAM;
 			nIndex += 7; // skip past address mark data
 		}
@@ -3095,6 +3095,7 @@ void FdcSaveBootCfg(char* pszIniFile)
 	file* f;
 
 	strncpy(szNewIniFile, pszIniFile, sizeof(szNewIniFile)-1);
+	szNewIniFile[sizeof(szNewIniFile)-1] = 0; // make sure string is null terminated
 
 	StrToUpper(szNewIniFile);
 
