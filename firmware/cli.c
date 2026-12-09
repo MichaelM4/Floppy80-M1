@@ -210,7 +210,7 @@ void ProcessDumpRequest(int nDrive)
         {
             FdcReadTrack(nDrive, k, i);
 
-            for (j = 0; j < 64; ++j)
+            for (j = 0; j < (sizeof(g_tdTrack.nSectorIndexMarkOffset) / sizeof(g_tdTrack.nSectorIndexMarkOffset[0])); ++j)
             {
                 DumpSector(nDrive, i, j);
             }
