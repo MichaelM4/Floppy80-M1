@@ -122,7 +122,7 @@ void __not_in_flash_func(ServiceHighMemoryOperation)(word addr)
     byte* pby;
     int   index = addr - 0x8000;
     
-    if ((index < 0) || (index > sizeof(by_high_memory)))
+    if ((index < 0) || (index >= sizeof(by_high_memory)))
     {
         return;
     }
@@ -156,7 +156,7 @@ void __not_in_flash_func(ServiceLowMemoryOperation)(word addr)
     byte* pby;
     int   index = addr - 0x4000;
     
-    if ((index < 0) || (index > sizeof(by_low_memory)))
+    if ((index < 0) || (index >= sizeof(by_low_memory)))
     {
         return;
     }
@@ -190,7 +190,7 @@ void __not_in_flash_func(ServiceVideoMemoryOperation)(word addr)
     byte* pby;
     int   index = addr - 0x3C00;
     
-    if ((index < 0) || (index > sizeof(by_video_memory)))
+    if ((index < 0) || (index >= sizeof(by_video_memory)))
     {
         return;
     }
