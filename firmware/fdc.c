@@ -962,6 +962,13 @@ int FdcReadDmkSector1771(int nDriveSel, int nSide, int nTrack, int nSector)
 
 	if (g_FDC.byCurCommand & 0x08) // IBM format
 	{
+		// maximum of 1024   bytes
+		if (*(pby+4*nDataSize) > 3)
+		{
+			FdcSetFlag(eNotFound);
+			return FDC_SECTOR_NOT_FOUND;
+		}
+
 		g_stSector.nSectorSize = 128 << *(pby+4*nDataSize);
 	}
 	else // Non-IBM format
@@ -1088,6 +1095,13 @@ void FdcReadDmkSector1791(int nDriveSel, int nSide, int nTrack, int nSector)
 	// g_FDC.byTrackData[nSide][g_FDC.nTrackSectorOffset+3] sector number    (should be the same as the nSector parameter)
 	// g_FDC.byTrackData[nSide][g_FDC.nTrackSectorOffset+4] byte length (log 2, minus seven), 0 => 128 bytes; 1 => 256 bytes; etc.
 
+	// maximum of 1024   bytes
+	if (*(pby+4) > 3)
+	{
+		FdcSetFlag(eNotFound);
+		return FDC_SECTOR_NOT_FOUND;
+	}
+
 	g_stSector.nSectorSize = 128 << *(pby+4);
 	g_dtDives[nDrive].dmk.nSectorSize = g_stSector.nSectorSize;
 
@@ -1177,6 +1191,13 @@ void FdcReadHfeSector(int nDriveSel, int nSide, int nTrack, int nSector)
 
 	if (nOffset < sizeof(g_tdTrack.byTrackData))
 	{
+		// maximum of 1024   bytes
+		if (g_tdTrack.byTrackData[nOffset] > 3)
+		{
+			FdcSetFlag(eNotFound);
+			return FDC_SECTOR_NOT_FOUND;
+		}
+
 		g_stSector.nSectorSize = 128 << g_tdTrack.byTrackData[nOffset];
 	}
 	else
