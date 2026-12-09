@@ -350,7 +350,7 @@ void ServiceCli(void)
     if (g_bCdcPromptSent == false)
     {
         nTimeNow = time_us_64();
-        g_nCdcConnectDuration += (g_nCdcPrevTime - nTimeNow);
+        g_nCdcConnectDuration += (nTimeNow - g_nCdcPrevTime);
         g_nCdcPrevTime = nTimeNow;
 
         if (g_nCdcConnectDuration < 2000000)
