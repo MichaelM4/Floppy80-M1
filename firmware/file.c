@@ -161,14 +161,20 @@ void FileFlush(file* fp)
 #ifdef MFC
 	fp->f.Flush();
 #else
-	f_sync(&fp->f);
+	if ((fp != NULL) && (fp->byIsOpen))
+	{
+		f_sync(&fp->f);
+	}
 #endif
 }
 
 //-----------------------------------------------------------------------------
 void FileTruncate(file* fp)
 {
-	f_truncate(&fp->f);
+	if ((fp != NULL) && (fp->byIsOpen))
+	{
+		f_truncate(&fp->f);
+	}
 }
 
 //-----------------------------------------------------------------------------
