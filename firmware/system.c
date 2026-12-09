@@ -422,7 +422,7 @@ void SysInit(void)
 			SysProcessConfigEntry(szLabel, psz);
 		}
 
-		nLen = FileReadLine(f, (BYTE*)szLine, 126);
+		nLen = FileReadLine(f, (BYTE*)szLine, sizeof(szLine)-2);
 	}
 	
 	FileClose(f);	
