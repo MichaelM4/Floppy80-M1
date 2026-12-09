@@ -1949,6 +1949,11 @@ void FdcProcessWriteSectorCommand(void)
 	// read specified sector so that it can be modified
 	FdcReadSector(g_FDC.byDriveSel, nSide, g_FDC.byTrack, g_FDC.bySector);
 
+	if (g_FDC.status.byNotFound || g_FDC.status.byCrcError)
+	{
+		return;
+	}
+
 	FdcClrFlag(eDataRequest);
 	FdcSetFlag(eHeadLoaded);
 
