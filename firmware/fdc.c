@@ -2596,7 +2596,7 @@ void FdcBuildIdamTable1771(TrackType* ptdTrack)
 			}
 		}
 
-		if (byFound)
+		if (byFound && (nIDAM < (sizeof(ptdTrack->nSectorIndexMarkOffset) / sizeof(ptdTrack->nSectorIndexMarkOffset[0]))))
 		{
 			// at this point nIndex contains the location of the first 0xA1 byte for DD; or at 0xFE for SD;
 			ptdTrack->nSectorIndexMarkOffset[nIDAM] = nIndex;
@@ -3159,7 +3159,7 @@ void FdcFormatDrive(void)
 		return;
 	}
 
-	if ((drive < 0) || (drive > (sizeof(g_dtDives)/sizeof(g_dtDives[0]))))
+	if ((drive < 0) || (drive >= (sizeof(g_dtDives)/sizeof(g_dtDives[0]))))
 	{
 		sprintf(buf, "Invalid drive number %d\n", drive);
 		strcpy((char*)(g_bFdcResponse.buf), buf);
