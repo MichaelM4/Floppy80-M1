@@ -875,8 +875,8 @@ void ServicePortInLog(void)
 		default:
 			sprintf_s(buf, sizeof(buf)-1, "INP %02X %02X ", fdc_log[log_tail].op1, fdc_log[log_tail].val);
 			#ifdef MFC
-				strcat_s(buf2, sizeof(buf2)-1, "\r\n");
-				WriteLogFile(buf2);
+				strcat_s(buf, sizeof(buf)-1, "\r\n");
+				WriteLogFile(buf);
 			#else
 				puts(buf);
 			#endif
